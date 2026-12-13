@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>썰 백업 아카이브 만들기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/builder.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">썰 백업 아카이브 <span>만들기</span></div>
+    <div class="top-actions">
+      <span class="save-state" id="saveState">자동 저장됨</span>
+      <button class="btn ghost" id="btnBackup" title="모든 데이터를 JSON 파일로 저장">백업 저장</button>
+      <label class="btn ghost" title="JSON 백업 또는 내보낸 HTML 파일 불러오기">불러오기<input type="file" id="fileImport" accept=".json,.html,.htm,application/json,text/html" hidden></label>
+      <button class="btn primary" data-tab-jump="export">내보내기</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="editor">
+      <nav class="tabs" id="tabs">
+        <button data-tab="cover" class="is-active">표지</button>
+        <button data-tab="menu">메뉴</button>
+        <button data-tab="posts">썰</button>
+        <button data-tab="cats">카테고리</button>
+        <button data-tab="design">디자인</button>
+        <button data-tab="export">내보내기</button>
+      </nav>
+      <div class="panel" id="panel"></div>
+    </aside>
+
+    <section class="preview">
+      <div class="preview-bar">
+        <div class="seg" id="previewSection"></div>
+        <div class="seg" id="previewDevice">
+          <button data-device="desktop" class="is-active">PC</button>
+          <button data-device="mobile">모바일</button>
+        </div>
+      </div>
+      <div class="frame-wrap" id="frameWrap"><iframe id="preview" title="미리보기"></iframe></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/render.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>
